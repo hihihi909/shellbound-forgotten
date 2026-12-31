@@ -1,4 +1,4 @@
-# Shellbound Forgotten 2.5.1
+# Shellbound Forgotten 2.5.2
 
 A retro action platformer adapted from Astro Hop by Nuno Amorim (MIT). Kenney Pixel Platformer assets (CC0), Phaser (MIT). See the included licenses.
 
@@ -13,3 +13,5 @@ Keyboard: WASD, Space, F/X/Shift. Touch: joystick, jump and shoot. Offline suppo
 2.5.0: Ten worlds with 15 stages each (150 total); original levels retained as each world’s opening stage; automatic local checkpoint after every clear.
 
 2.5.1: Head-sized 24×20 mystery/brick hitboxes (previously 18×18), one nearest box per head bump.
+
+2.5.2: 48ms grounded crouch, stretched airborne takeoff and soft landing recovery. Coyote and wall jumps remain immediate.
