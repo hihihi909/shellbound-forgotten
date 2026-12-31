@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Shellbound Forgotten</title>
-<meta name="shellbound-build" content="2.3.0"><meta name="theme-color" content="#25364f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="shellbound-build" content="2.4.0"><meta name="theme-color" content="#25364f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
     <style>
       * {
         margin: 0;
@@ -262,6 +262,7 @@ body.touch .btn-a{background:linear-gradient(145deg,#79bd83db,#247462e6);margin-
 body.touch .btn-b{background:linear-gradient(145deg,#f2b05fe0,#b8603cdd)}
 body.touch .ctrl.pressed{transform:scale(.94);box-shadow:inset 0 2px 10px #13233160,0 2px 6px #13233155;filter:brightness(1.15)}
 body.touch #controls-bar{position:fixed;z-index:12;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);background:none;border:0;padding:0}
+body.touch #controls-bar{left:calc(18px + env(safe-area-inset-left));bottom:calc(24px + clamp(115px,28vh,152px) + env(safe-area-inset-bottom));transform:none}
 #swap-controls{font:600 11px -apple-system,BlinkMacSystemFont,sans-serif;border-radius:30px;border:1px solid #ffffff5c;background:#162a40a8;color:#f2f7ff;backdrop-filter:blur(8px);padding:9px 13px}
 #rotate-hint{display:none}
 @media(orientation:portrait){body.touch #rotate-hint{position:fixed;inset:0;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;text-align:center;padding:32px;background:radial-gradient(ellipse at 50% 25%,#3b5c75,#14223a 66%);color:#fff;z-index:100;font:700 24px -apple-system,BlinkMacSystemFont,sans-serif}body.touch #rotate-hint span{font:400 15px -apple-system,BlinkMacSystemFont,sans-serif;color:#cde2ec;max-width:250px;line-height:1.45}body.touch #rotate-hint b{font-size:54px;color:#a7d9bc}body.touch #touch-controls,body.touch #controls-bar{visibility:hidden}}
