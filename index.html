@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Shellbound Forgotten</title>
+<meta name="shellbound-build" content="2.2.0"><meta name="theme-color" content="#25364f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: #1b1b22;
+        overflow: hidden;
+        /* no scrolling, zooming or pull-to-refresh while playing */
+        touch-action: none;
+        overscroll-behavior: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      #app {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        height: 100dvh;
+      }
+
+      /* Game viewport — Phaser's Scale.FIT keeps the 16:9 canvas inside this box */
+      #game-container {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+      }
+
+      /* ---- GBA-style control area (portrait: below the game) ---- */
+      #touch-controls {
+        display: none;
+        height: 34%;
+        max-height: 230px;
+        /* generous side padding keeps thumbs out of Android's
+           edge-swipe (back gesture) zones */
+        padding: 14px calc(30px + env(safe-area-inset-right))
+          calc(14px + env(safe-area-inset-bottom))
+          calc(30px + env(safe-area-inset-left));
+        align-items: center;
+        justify-content: space-evenly;
+        background: linear-gradient(#2b2b34, #232329);
+        border-top: 2px solid #3a3a46;
+      }
+
+      body.touch #touch-controls {
+        display: flex;
+      }
+
+      /* swapped = arrows on the right, action buttons on the left */
+      #touch-controls.swapped {
+        flex-direction: row-reverse;
+      }
+
+      /* ---- swap toggle bar (between the game and the controls) ---- */
+      #controls-bar {
+        display: none;
+      }
+
+      body.touch #controls-bar {
+        display: flex;
+        justify-content: center;
+        padding: 6px calc(8px + env(safe-area-inset-right)) 6px
+          calc(8px + env(safe-area-inset-left));
+        background: #232329;
+        border-top: 1px solid #3a3a46;
+      }
+
+      #swap-controls {
+        border: none;
+        border-radius: 8px;
+        background: #3c3c46;
+        color: #cfcfd8;
+        font-family: monospace;
+        font-size: 13px;
+        padding: 7px 16px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #swap-controls:active {
+        filter: brightness(1.3);
+      }
+
+      .dpad {
+        display: grid;
+        grid-template-columns: 56px 56px 56px;
+        grid-template-rows: 56px 56px;
+        gap: 8px;
+      }
+
+      #btn-left {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      #btn-right {
+        grid-column: 3;
+        grid-row: 1;
+      }
+      #btn-down {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .actions {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+      }
+
+      .ctrl {
+        border: none;
+        border-radius: 12px;
+        background: #3c3c46;
+        color: #cfcfd8;
+        font-size: 24px;
+        font-family: monospace;
+        box-shadow: 0 4px 0 #15151a;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .btn-a {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #a83246;
+        color: #ffe3e8;
+        box-shadow: 0 4px 0 #5e1c28;
+        margin-bottom: 30px;
+      }
+
+      .btn-b {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #b8742a;
+        color: #fff3dd;
+        box-shadow: 0 4px 0 #6b3f12;
+      }
+
+      .ctrl.pressed {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #15151a;
+        filter: brightness(1.3);
+      }
+
+      /* ---- narrow phones: shrink the buttons so everything fits ---- */
+      @media (max-width: 430px) {
+        #touch-controls {
+          padding-left: calc(24px + env(safe-area-inset-left));
+          padding-right: calc(24px + env(safe-area-inset-right));
+        }
+
+        .dpad {
+          grid-template-columns: 50px 50px 50px;
+          grid-template-rows: 50px 50px;
+          gap: 7px;
+        }
+
+        .btn-a,
+        .btn-b {
+          width: 64px;
+          height: 64px;
+        }
+
+        .actions {
+          gap: 10px;
+        }
+      }
+
+      /* ---- portrait: pin the game to the top, controls take the rest.
+             6/5 matches the narrower 540x450 logical view set in main.js ---- */
+      @media (orientation: portrait) {
+        body.touch #game-container {
+          flex: 0 0 auto;
+          width: 100%;
+          aspect-ratio: 6 / 5;
+        }
+
+        body.touch #touch-controls {
+          flex: 1;
+          height: auto;
+          max-height: none;
+        }
+      }
+
+      /* ---- landscape: not enough height to stack — overlay the sides ---- */
+      @media (orientation: landscape) and (max-height: 520px) {
+        body.touch #touch-controls {
+          position: fixed;
+          inset: 0;
+          height: auto;
+          max-height: none;
+          background: none;
+          border: 0;
+          pointer-events: none; /* only the buttons catch touches */
+          align-items: flex-end;
+          justify-content: space-between;
+          padding: 0 calc(34px + env(safe-area-inset-right))
+            calc(16px + env(safe-area-inset-bottom))
+            calc(34px + env(safe-area-inset-left));
+        }
+
+        body.touch .dpad,
+        body.touch .actions {
+          pointer-events: auto;
+          opacity: 0.55;
+        }
+      }
+
+      /* ---- only if it truly cannot fit ---- */
+      #rotate-hint {
+        display: none;
+      }
+
+      @media (orientation: landscape) and (max-height: 280px) {
+        body.touch #rotate-hint {
+          position: fixed;
+          inset: 0;
+          z-index: 20;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #1b1b22ee;
+          color: #ffffff;
+          font-family: monospace;
+          font-size: 18px;
+        }
+      }
+    #joystick{display:block;position:relative;width:128px;height:128px;touch-action:none;pointer-events:auto;border:3px solid #aaa6b4aa;border-radius:50%;background:radial-gradient(circle,#303847 0 35%,#1d2739c7 37%);box-shadow:0 4px #121620}#joy-handle{position:absolute;width:58px;height:58px;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #f4dcb6;border-radius:50%;background:linear-gradient(140deg,#efd49c,#a88766);box-shadow:0 4px 7px #1116;pointer-events:none}.joy-arrow{position:absolute;color:#f5e3c7aa;font:700 14px monospace;font-style:normal;pointer-events:none}.joy-left{left:6px;top:43%}.joy-right{right:6px;top:43%}.joy-down{bottom:5px;left:45%}#joystick[data-direction=left] .joy-left,#joystick[data-direction=right] .joy-right,#joystick[data-direction=down] .joy-down{color:#fff}.btn-a,.btn-b{border:2px solid #e0bd9c88}
+@media(orientation:landscape) and (max-height:520px){body.touch #joystick{width:110px;height:110px;opacity:.82;pointer-events:auto}body.touch .actions{opacity:.86}#joy-handle{width:51px;height:51px}}
+#offline-status{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));background:#172c3beb;color:#bdebd5;border:1px solid #82a49b;border-radius:6px;padding:5px 8px;font:600 11px monospace;z-index:25;pointer-events:none}#offline-status[hidden]{display:none}
+/* Fill the entire viewport; controls overlay mobile landscape, never desktop. */
+#app{height:100dvh;width:100vw}#game-container{width:100%;min-width:0}body:not(.touch) #touch-controls,body:not(.touch) #controls-bar{display:none!important}
+@media (orientation:landscape){body.touch #game-container{flex:1;min-height:0;height:auto}body.touch #touch-controls{position:fixed;inset:0;background:none;border:none;height:auto;max-height:none;pointer-events:none;align-items:flex-end;justify-content:space-between;padding:0 calc(22px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));z-index:10}body.touch #controls-bar{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:none;border:none;padding:0;z-index:12;pointer-events:auto}body.touch #joystick,body.touch .actions{pointer-events:auto;opacity:.86}}
+
+/* 2.2 iOS: full-bleed landscape, inset glass controls and a portrait guard. */
+body.touch #app{position:fixed;inset:0;width:100%;height:100dvh}
+body.touch #game-container{flex:1;min-height:0;width:100%;height:100%;aspect-ratio:auto}
+body.touch #touch-controls{position:fixed;inset:0;display:flex;background:none;border:none;pointer-events:none;align-items:flex-end;justify-content:space-between;padding:0 calc(18px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));z-index:10}
+body.touch #joystick{width:clamp(115px,28vh,152px);height:clamp(115px,28vh,152px);opacity:.94;border:1.5px solid #ffffff8c;background:radial-gradient(circle,#263b54b8 0 23%,#172a3ac7 24% 45%,#172a3a88 46% 100%);box-shadow:inset 0 0 0 5px #ffffff16,0 8px 24px #04152b45;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.touch #joy-handle{width:46%;height:46%;border:1px solid #f5e4c0aa;background:linear-gradient(145deg,#f7e9cc,#c5a776);box-shadow:0 4px 15px #07142b70, inset 0 1px 2px #fffc}
+body.touch .actions{gap:15px;align-items:flex-end;opacity:1;pointer-events:auto}
+body.touch .ctrl{width:clamp(72px,19vh,95px);height:clamp(72px,19vh,95px);margin:0;display:grid;place-content:center;gap:1px;font:800 28px -apple-system,BlinkMacSystemFont,sans-serif;color:#fff;border:1.5px solid #ffffff86;box-shadow:0 6px 18px #14223965,inset 0 1px 2px #ffffff55;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+body.touch .ctrl small{font:700 10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.1em}
+body.touch .btn-a{background:linear-gradient(145deg,#79bd83db,#247462e6);margin-bottom:16px}
+body.touch .btn-b{background:linear-gradient(145deg,#f2b05fe0,#b8603cdd)}
+body.touch .ctrl.pressed{transform:scale(.94);box-shadow:inset 0 2px 10px #13233160,0 2px 6px #13233155;filter:brightness(1.15)}
+body.touch #controls-bar{position:fixed;z-index:12;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);background:none;border:0;padding:0}
+#swap-controls{font:600 11px -apple-system,BlinkMacSystemFont,sans-serif;border-radius:30px;border:1px solid #ffffff5c;background:#162a40a8;color:#f2f7ff;backdrop-filter:blur(8px);padding:9px 13px}
+#rotate-hint{display:none}
+@media(orientation:portrait){body.touch #rotate-hint{position:fixed;inset:0;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;text-align:center;padding:32px;background:radial-gradient(ellipse at 50% 25%,#3b5c75,#14223a 66%);color:#fff;z-index:100;font:700 24px -apple-system,BlinkMacSystemFont,sans-serif}body.touch #rotate-hint span{font:400 15px -apple-system,BlinkMacSystemFont,sans-serif;color:#cde2ec;max-width:250px;line-height:1.45}body.touch #rotate-hint b{font-size:54px;color:#a7d9bc}body.touch #touch-controls,body.touch #controls-bar{visibility:hidden}}
+@media(orientation:landscape){body.touch #rotate-hint{display:none!important}}
+
+</style>
+    <script type="module" crossorigin src="./game.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-container"></div>
+      <div id="controls-bar">
+        <button id="swap-controls" type="button" tabindex="-1">&#8644; Swap controls</button>
+      </div>
+      <div id="touch-controls">
+        <div id="joystick" class="dpad" aria-label="Directional joystick"><i class="joy-arrow joy-left">◀</i><i class="joy-arrow joy-right">▶</i><i class="joy-arrow joy-down">▼</i><div id="joy-handle"></div></div>
+        <div class="actions">
+          <button class="ctrl btn-b" id="btn-fire" aria-label="Blaster" data-key="fire" tabindex="-1">B<small>BLAST</small></button>
+          <button class="ctrl btn-a" id="btn-jump" aria-label="Jump" data-key="jump" tabindex="-1">A<small>JUMP</small></button>
+        </div>
+      </div>
+    </div>
+    <div id="offline-status" aria-live="polite" hidden></div>
+    <div id="rotate-hint"><b>↻</b>Rotate your iPhone<span>Turn sideways to play Shellbound Forgotten in full screen.</span></div>
+  </body>
+</html>
