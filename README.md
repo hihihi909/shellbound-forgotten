@@ -1,4 +1,4 @@
-# Shellbound Forgotten 2.5.6
+# Shellbound Forgotten 2.5.7
 
 A retro action platformer adapted from Astro Hop by Nuno Amorim (MIT). Kenney Pixel Platformer assets (CC0), Phaser (MIT). See the included licenses.
 
@@ -14,10 +14,12 @@ Keyboard: WASD, Space, F/X/Shift. Touch: joystick, jump and shoot. Offline suppo
 
 2.5.1: Head-sized 24×20 mystery/brick hitboxes (previously 18×18), one nearest box per head bump.
 
-2.5.6: 48ms grounded crouch, stretched airborne takeoff and soft landing recovery. Coyote and wall jumps remain immediate.
+2.5.7: 48ms grounded crouch, stretched airborne takeoff and soft landing recovery. Coyote and wall jumps remain immediate.
 
 2.5.3: Ten world landscapes with stage-local colors, new cliffs, steps and platform routes; original shell troopers use ice, ember and pulse blasters. Ice temporarily slows; other bolts deal damage. Enemies telegraph before attacking.
 
-2.5.6: Swap controls is now inside Settings (title or pause). Original offline chiptune Crystal Caravan, music toggle and volume, master mute and background/pause lifecycle.
+2.5.7: Swap controls is now inside Settings (title or pause). Original offline chiptune Crystal Caravan, music toggle and volume, master mute and background/pause lifecycle.
 
-2.5.6: four selectable original heroes, six new power mushrooms (Wingcap, Frostcap, Embercap, Bubblecap, Springcap, Voltcap), plus classic growth, star and extra life. Avatar settings are saved locally. Wings glide while holding jump and provide one extra aerial lift. All 150 stages and prior checkpoints remain intact.
+2.5.7: four selectable original heroes, six new power mushrooms (Wingcap, Frostcap, Embercap, Bubblecap, Springcap, Voltcap), plus classic growth, star and extra life. Avatar settings are saved locally. Wings glide while holding jump and provide one extra aerial lift. All 150 stages and prior checkpoints remain intact.
+
+2.5.7 Highland Trails: every campaign stage has a 41-column stepped ridge with two pipes and a valid bonus route, taller background mountains, more responsive enemy AI, a directional hero profile and two airborne poses. Original checkpoints, 150 stages, avatars, mushroom powers, settings, offline and auto-updates preserved.
