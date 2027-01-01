@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Shellbound Forgotten</title>
-<meta name="shellbound-build" content="2.5.3"><meta name="theme-color" content="#25364f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="shellbound-build" content="2.5.4"><meta name="theme-color" content="#25364f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
     <style>
       * {
         margin: 0;
@@ -268,15 +268,27 @@ body.touch #controls-bar{left:calc(18px + env(safe-area-inset-left));bottom:calc
 @media(orientation:portrait){body.touch #rotate-hint{position:fixed;inset:0;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;text-align:center;padding:32px;background:radial-gradient(ellipse at 50% 25%,#3b5c75,#14223a 66%);color:#fff;z-index:100;font:700 24px -apple-system,BlinkMacSystemFont,sans-serif}body.touch #rotate-hint span{font:400 15px -apple-system,BlinkMacSystemFont,sans-serif;color:#cde2ec;max-width:250px;line-height:1.45}body.touch #rotate-hint b{font-size:54px;color:#a7d9bc}body.touch #touch-controls,body.touch #controls-bar{visibility:hidden}}
 @media(orientation:landscape){body.touch #rotate-hint{display:none!important}}
 
+
+/* 2.5.4: touch layout is moved into the settings dialog, not gameplay. */
+#controls-bar{display:none!important}
+#settings-launch{position:fixed;top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));z-index:35;border:1px solid #ffffff80;border-radius:10px;padding:9px 12px;background:#172a3caa;color:white;font:700 14px monospace}
+#settings-launch[hidden]{display:none!important}
+#game-settings{width:min(460px,calc(100vw - 42px));max-height:calc(100dvh - 24px);overflow:auto;background:#172639;color:#f4f6ff;border:2px solid #937b4c;border-radius:16px;padding:clamp(12px,3vw,24px);font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 14px 60px #000a;touch-action:auto;z-index:110}
+#game-settings::backdrop{background:#071121bb}
+#game-settings h2{margin:0 0 14px;font:900 24px monospace;color:#ffe066;text-align:center}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ffffff22;padding:12px 0}
+.settings-row small{font-size:11px;color:#b5c9d8;line-height:1.4;font-weight:500}
+#game-settings button{font:700 14px -apple-system,BlinkMacSystemFont,sans-serif;background:#283e54;color:#fff;border:1px solid #ffffff6b;border-radius:9px;padding:9px 12px;white-space:nowrap;touch-action:manipulation}
+#game-settings #settings-done{display:block;width:100%;margin-top:10px;background:#e8c66e;color:#132239;border-color:#e8c66e}
+#game-settings input{max-width:45%;accent-color:#e8c66e;touch-action:auto}
+@media(max-height:430px){#game-settings h2{font-size:20px;margin-bottom:6px}.settings-row{padding:7px 0}#game-settings #settings-done{margin-top:5px}}
 </style>
-    <script type="module" crossorigin src="./game-253.js"></script>
+    <script type="module" crossorigin src="./game-254.js"></script>
   </head>
   <body>
     <div id="app">
       <div id="game-container"></div>
-      <div id="controls-bar">
-        <button id="swap-controls" type="button" tabindex="-1">&#8644; Swap controls</button>
-      </div>
+      <div id="controls-bar" hidden></div>
       <div id="touch-controls">
         <div id="joystick" class="dpad" aria-label="Directional joystick"><i class="joy-arrow joy-left">◀</i><i class="joy-arrow joy-right">▶</i><i class="joy-arrow joy-down">▼</i><div id="joy-handle"></div></div>
         <div class="actions">
@@ -285,6 +297,15 @@ body.touch #controls-bar{left:calc(18px + env(safe-area-inset-left));bottom:calc
         </div>
       </div>
     </div>
+    <button id="settings-launch" type="button" aria-label="Settings" hidden>⚙ Settings</button>
+    <dialog id="game-settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">SETTINGS</h2>
+      <div class="settings-row"><span>Touch controls<br><small id="swap-state"></small></span><button id="swap-controls" type="button">Swap controls</button></div>
+      <div class="settings-row"><span>Background music<br><small>Crystal Caravan · original arcade theme</small></span><button id="music-toggle" type="button">Music: On</button></div>
+      <label class="settings-row">Music volume <input id="music-volume" type="range" min="0" max="100" value="42" aria-label="Music volume"></label>
+      <button id="settings-done" type="button">Done</button>
+    </dialog>
+    <script src="./shell-settings-254.js"></script>
     <div id="offline-status" aria-live="polite" hidden></div>
     <div id="rotate-hint"><b>↻</b>Rotate your iPhone<span>Turn sideways to play Shellbound Forgotten in full screen.</span></div>
   </body>
