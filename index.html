@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Shellbound Forgotten</title>
-<meta name="shellbound-build" content="2.5.4"><meta name="theme-color" content="#25364f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="shellbound-build" content="2.5.5"><meta name="theme-color" content="#25364f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
     <style>
       * {
         margin: 0;
@@ -269,11 +269,12 @@ body.touch #controls-bar{left:calc(18px + env(safe-area-inset-left));bottom:calc
 @media(orientation:landscape){body.touch #rotate-hint{display:none!important}}
 
 
-/* 2.5.4: touch layout is moved into the settings dialog, not gameplay. */
+/* 2.5.5: touch layout is moved into the settings dialog, not gameplay. */
 #controls-bar{display:none!important}
 #settings-launch{position:fixed;top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));z-index:35;border:1px solid #ffffff80;border-radius:10px;padding:9px 12px;background:#172a3caa;color:white;font:700 14px monospace}
 #settings-launch[hidden]{display:none!important}
-#game-settings{width:min(460px,calc(100vw - 42px));max-height:calc(100dvh - 24px);overflow:auto;background:#172639;color:#f4f6ff;border:2px solid #937b4c;border-radius:16px;padding:clamp(12px,3vw,24px);font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 14px 60px #000a;touch-action:auto;z-index:110}
+#avatar-launch{position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:35;border:1px solid #ffffff80;border-radius:10px;padding:9px 12px;background:#172a3cdd;color:white;font:700 14px monospace}#avatar-launch[hidden]{display:none!important}#avatar-picker{margin:auto;color:#eef6ff;background:#182a42;border:2px solid #9ab7d7;border-radius:16px;max-width:min(88vw,520px);max-height:80dvh;overflow:auto;padding:14px;font-family:monospace}#avatar-picker::backdrop{background:#071325cc}#avatar-picker h2{margin:4px 0 8px}.avatar-grid{display:grid;grid-template-columns:repeat(2,minmax(100px,1fr));gap:8px}.avatar-grid button{background:#29435d;border:2px solid #54748d;color:white;padding:8px;border-radius:10px;font:700 14px monospace;min-height:65px}.avatar-grid button[aria-pressed=true]{border-color:#ffe19b;background:#3a5366}.hero-portrait{width:36px;height:36px;display:inline-block;vertical-align:middle;border-radius:9px;background:var(--hero);border:3px solid #ffffffa0;box-shadow:inset 0 -8px #0004;position:relative;margin-right:8px}.hero-portrait:after{content:'••';color:#142738;font:bold 18px monospace;position:absolute;left:5px;top:1px}.avatar-close{color:white;background:#34536f;border:1px solid #8fa8c0;border-radius:8px;padding:8px;margin-top:12px}
+#game-settings{margin:auto;width:min(460px,calc(100vw - 42px));max-height:calc(100dvh - 24px);overflow:auto;background:#172639;color:#f4f6ff;border:2px solid #937b4c;border-radius:16px;padding:clamp(12px,3vw,24px);font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 14px 60px #000a;touch-action:auto;z-index:110}
 #game-settings::backdrop{background:#071121bb}
 #game-settings h2{margin:0 0 14px;font:900 24px monospace;color:#ffe066;text-align:center}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ffffff22;padding:12px 0}
@@ -283,7 +284,7 @@ body.touch #controls-bar{left:calc(18px + env(safe-area-inset-left));bottom:calc
 #game-settings input{max-width:45%;accent-color:#e8c66e;touch-action:auto}
 @media(max-height:430px){#game-settings h2{font-size:20px;margin-bottom:6px}.settings-row{padding:7px 0}#game-settings #settings-done{margin-top:5px}}
 </style>
-    <script type="module" crossorigin src="./game-254.js"></script>
+    <script type="module" crossorigin src="./game-255.js"></script>
   </head>
   <body>
     <div id="app">
@@ -305,7 +306,10 @@ body.touch #controls-bar{left:calc(18px + env(safe-area-inset-left));bottom:calc
       <label class="settings-row">Music volume <input id="music-volume" type="range" min="0" max="100" value="42" aria-label="Music volume"></label>
       <button id="settings-done" type="button">Done</button>
     </dialog>
-    <script src="./shell-settings-254.js"></script>
+    <button id="avatar-launch" type="button" hidden>⚔ <span id="avatar-label">Choose hero</span></button>
+<dialog id="avatar-picker" aria-labelledby="avatar-title"><h2 id="avatar-title">Choose your adventurer</h2><p>Choose a hero before you begin. All heroes have the same base stats.</p><div class="avatar-grid"><button data-avatar="0"><span class="hero-portrait" style="--hero:#8ecf75"></span>Moss Scout</button><button data-avatar="1"><span class="hero-portrait" style="--hero:#75c9ff"></span>Azure Knight</button><button data-avatar="2"><span class="hero-portrait" style="--hero:#ff926d"></span>Ember Ranger</button><button data-avatar="3"><span class="hero-portrait" style="--hero:#e6a0ff"></span>Amethyst Mage</button></div><button class="avatar-close" data-close>Back</button></dialog>
+<script src="./shell-settings-254.js"></script>
+<script src="./shell-powers-255.js"></script>
     <div id="offline-status" aria-live="polite" hidden></div>
     <div id="rotate-hint"><b>↻</b>Rotate your iPhone<span>Turn sideways to play Shellbound Forgotten in full screen.</span></div>
   </body>
