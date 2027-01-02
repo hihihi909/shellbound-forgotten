@@ -1,4 +1,4 @@
-# Shellbound Forgotten 2.5.7
+# Shellbound Forgotten 2.5.8
 
 A retro action platformer adapted from Astro Hop by Nuno Amorim (MIT). Kenney Pixel Platformer assets (CC0), Phaser (MIT). See the included licenses.
 
@@ -25,3 +25,7 @@ Keyboard: WASD, Space, F/X/Shift. Touch: joystick, jump and shoot. Offline suppo
 2.5.7 Highland Trails: every campaign stage has a 41-column stepped ridge with two pipes and a valid bonus route, taller background mountains, more responsive enemy AI, a directional hero profile and two airborne poses. Original checkpoints, 150 stages, avatars, mushroom powers, settings, offline and auto-updates preserved.
 
 Connectivity update: Settings displays measured uncached same-origin website response time in milliseconds (not multiplayer ping); supports Offline and Unavailable states. The standalone iOS project uses local resources and displays Offline.
+
+2.5.8: A modest 12% world-camera zoom makes the hero, blocks, terrain, enemies and pickups appear larger during levels. The camera follows the player, keeping the same stage geometry, movement, collision, HUD, controls and settings. Connectivity measurement remains in Settings.
+
+2.5.8 web startup: a completed offline install now loads its local engine and graphics without waiting for the network. A slow HTML response falls back to the installed shell after 2.5 seconds; online version checks still run and first installation still requires the full files.
