@@ -23,3 +23,5 @@ Keyboard: WASD, Space, F/X/Shift. Touch: joystick, jump and shoot. Offline suppo
 2.5.7: four selectable original heroes, six new power mushrooms (Wingcap, Frostcap, Embercap, Bubblecap, Springcap, Voltcap), plus classic growth, star and extra life. Avatar settings are saved locally. Wings glide while holding jump and provide one extra aerial lift. All 150 stages and prior checkpoints remain intact.
 
 2.5.7 Highland Trails: every campaign stage has a 41-column stepped ridge with two pipes and a valid bonus route, taller background mountains, more responsive enemy AI, a directional hero profile and two airborne poses. Original checkpoints, 150 stages, avatars, mushroom powers, settings, offline and auto-updates preserved.
+
+Connectivity update: Settings displays measured uncached same-origin website response time in milliseconds (not multiplayer ping); supports Offline and Unavailable states. The standalone iOS project uses local resources and displays Offline.
