@@ -303,12 +303,45 @@ body.touch #controls-bar{left:calc(18px + env(safe-area-inset-left));bottom:calc
       <div class="settings-row"><span>Touch controls<br><small id="swap-state"></small></span><button id="swap-controls" type="button">Swap controls</button></div>
       <div class="settings-row"><span>Background music<br><small>Crystal Caravan · original arcade theme</small></span><button id="music-toggle" type="button">Music: On</button></div>
       <label class="settings-row">Music volume <input id="music-volume" type="range" min="0" max="100" value="42" aria-label="Music volume"></label>
+      <div class="settings-row"><span>Connectivity<br><small>Website response time</small></span><output id="connectivity-status" aria-live="polite" style="font-weight:800;font-variant-numeric:tabular-nums">Checking…</output></div>
       <button id="settings-done" type="button">Done</button>
     </dialog>
     <button id="avatar-launch" type="button" hidden>⚔ <span id="avatar-label">Choose hero</span></button>
 <dialog id="avatar-picker" aria-labelledby="avatar-title"><h2 id="avatar-title">Choose your adventurer</h2><p>Choose a hero before you begin. All heroes have the same base stats.</p><div class="avatar-grid"><button data-avatar="0"><span class="hero-portrait" style="--hero:#8ecf75"></span>Moss Scout</button><button data-avatar="1"><span class="hero-portrait" style="--hero:#75c9ff"></span>Azure Knight</button><button data-avatar="2"><span class="hero-portrait" style="--hero:#ff926d"></span>Ember Ranger</button><button data-avatar="3"><span class="hero-portrait" style="--hero:#e6a0ff"></span>Amethyst Mage</button></div><button class="avatar-close" data-close>Back</button></dialog>
 <script src="./shell-settings-254.js"></script>
 <script src="./shell-powers-255.js"></script>
+<script>
+(()=> {
+  const dialog=document.getElementById('game-settings'), status=document.getElementById('connectivity-status');
+  let active=null,timer=null,generation=0;
+  const display=(value,state)=>{status.textContent=value;status.dataset.state=state;};
+  const measure=async()=>{
+    const id=++generation;
+    if(active)active.abort();
+    if(!dialog.open)return;
+    if(!/^https?:$/.test(location.protocol)||navigator.onLine===false){display('Offline','offline');return;}
+    display('Checking…','checking');
+    const controller=new AbortController();active=controller;
+    const timeout=setTimeout(()=>controller.abort(),5000);
+    const start=performance.now();
+    try{
+      const url=new URL('./version.json',location.href);
+      url.searchParams.set('ping',String(Date.now()));
+      const response=await fetch(url,{method:'GET',cache:'no-store',credentials:'same-origin',signal:controller.signal});
+      if(!response.ok||typeof (await response.json()).build!=='string')throw new Error('No response');
+      if(id===generation&&dialog.open)display(Math.max(1,Math.round(performance.now()-start))+' ms','online');
+    }catch{
+      if(id===generation&&dialog.open)display(navigator.onLine===false?'Offline':'Unavailable',navigator.onLine===false?'offline':'unavailable');
+    }finally{clearTimeout(timeout);if(active===controller)active=null;}
+  };
+  function stop(){++generation;clearInterval(timer);timer=null;if(active)active.abort();active=null;}
+  function sync(){stop();if(dialog.open){measure();timer=setInterval(measure,12000);}}
+  new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
+  window.addEventListener('online',()=>{if(dialog.open)measure();});
+  window.addEventListener('offline',()=>{if(dialog.open)measure();});
+  sync();
+})();
+</script>
     <div id="offline-status" aria-live="polite" hidden></div>
     <div id="rotate-hint"><b>↻</b>Rotate your iPhone<span>Turn sideways to play Shellbound Forgotten in full screen.</span></div>
     </div>
